@@ -1,0 +1,22 @@
+package org.example.budgeting;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.openai.api.OpenAiApi;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+@EnabledIfEnvironmentVariable(named = "OPENAI_API_KEY", matches = ".+")
+public class OpenAiChatModelLIT {
+    @Autowired
+    OpenAiApi openAiApi;
+
+    @Test
+    void should_receiveResponse_when_chatModelIsCalled(){
+        OpenAiChatModel.builder()
+                .openAiApi(openAiApi)
+                .build();
+    }
+}
